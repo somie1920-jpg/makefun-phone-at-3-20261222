@@ -19,6 +19,8 @@ export function validateEntry(line: string): string[] {
   if (/https?:|#/.test(line)) problems.push("must not contain URLs or hashtags");
   if (/^["']|["']$/.test(line)) problems.push("must not be wrapped in quotes");
   if (!/\bI\b|I'll|I'm/.test(line)) problems.push("must speak as the phone, in first person");
+  if (line.includes("\t")) problems.push("must not contain tabs");
+  if (/!{2,}|\?{2,}/.test(line)) problems.push("must not repeat terminal punctuation");
   return problems;
 }
 
